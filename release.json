@@ -1,8 +1,8 @@
 {
-  "version": "7.0.1",
+  "version": "7.0.2",
   "display_version": "7",
   "files": {
-    "plugin.json": "665284823d2aaff7cbeef741725378dccaffee8c7f8fac31c26cd92b87608d3a",
+    "plugin.json": "a480afb0d66c56cabf152243995fee7afd18b6ccfe43c2a3e0d0304e8407a38c",
     "skills/vortex-public/SKILL.md": "708847b1006bcea4e0e09c659968de0fc02af39f2209ffe54147bad58266b03a",
     "skills/vortex-programmer-public/SKILL.md": "31da19bf82f495df05272b5ea3e83b2c1a562d2a05db28ec83d7c6792e48a57a",
     "skills/vortex-learning-public/SKILL.md": "29956a800bdcbb8a153dacf7e67a29fd38cacb0fbf912bd8406a3a92822e1c6d",
