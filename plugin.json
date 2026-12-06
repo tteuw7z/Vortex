@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vortex-public",
+  "version": "7.0.1",
+  "description": "VORTEX — Jesus Saves ✝. Versão 7: programação, estudo, pesquisa e edição com verificações reais.",
+  "author": {
+    "name": "VORTEX"
+  },
+  "keywords": [
+    "Vortex",
+    "VORTEX",
+    "VorteX",
+    "Jesus Saves"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "brandColor": "#7927D6",
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Productivity",
+        "defaultPrompt": "Ajude com programação, estudo, pesquisa e edição.",
+        "developerName": "VORTEX",
+        "displayName": "VORTEX — Jesus Saves ✝",
+        "longDescription": "Versão 7. Assistente para programação, aprendizagem, pesquisa e edição, usando apenas ferramentas disponíveis e autorizadas. Não inclui conexão administrativa.",
+        "shortDescription": "Versão 7 · Assistente"
+      }
+    }
+  }
+}
