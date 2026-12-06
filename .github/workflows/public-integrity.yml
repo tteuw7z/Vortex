@@ -1,0 +1,49 @@
+name: Public release integrity
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify published manifest and exact file hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import re
+          from pathlib import Path
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          manifest = json.loads(Path("release.json").read_text(encoding="utf-8"))
+          plugin = json.loads(Path("plugin.json").read_text(encoding="utf-8"))
+          expected = {"plugin.json"} | {
+              f"skills/{name}/SKILL.md" for name in (
+                  "vortex-public", "vortex-programmer-public",
+                  "vortex-learning-public", "vortex-research-public",
+                  "vortex-studio-public",
+              )
+          }
+          require(set(manifest["files"]) == expected, "Unexpected manifest file set")
+          require(manifest["version"] == plugin["version"], "Version mismatch")
+          require(plugin["name"] == "vortex-public", "Unexpected package identity")
+          require(set(plugin["extensions"]) == {"com.openai"}, "Unexpected extension")
+          require(set(plugin["extensions"]["com.openai"]) == {"interface"}, "Unexpected OpenAI extension field")
+          for name, digest in manifest["files"].items():
+              path = Path(name)
+              require(not any(p.is_symlink() for p in (path, *path.parents)), f"Symlink: {name}")
+              require(path.is_file() and re.fullmatch(r"[a-f0-9]{64}", digest), f"Invalid entry: {name}")
+              require(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Hash mismatch: {name}")
+              print(f"PASS {name}")
+          print("PASS release integrity; not host installation or runtime isolation")
+          PY
