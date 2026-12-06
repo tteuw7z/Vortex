@@ -1,4 +1,4 @@
-# VORTEX — Jesus Saves ✝
+# Vortex ✝
 
 Versão 7 · Portable
 
